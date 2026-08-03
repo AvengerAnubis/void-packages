@@ -254,7 +254,7 @@ do_install() {
 
 	# dkms pkg
 	vmkdir usr/src/nvidia-${version}
-	vcopy "kernel-open/*" usr/src/nvidia-${version}
+	vcopy "kernel/*" usr/src/nvidia-${version}
 	vcopy ${FILESDIR}/dkms.conf usr/src/nvidia-${version}
 	sed -e "s/__PKGVER/${version}/g" \
 		-e 's/__MAKEJOBS/-j$(nproc)/g' \
@@ -329,7 +329,7 @@ nvidia-dkms_package() {
 	# dkms must be before initramfs-regenerate to build modules before images
 	triggers="dkms initramfs-regenerate"
 	conflicts="nvidia580-dkms>=0 nvidia470-dkms>=0 nvidia390-dkms>=0"
-	license="MIT AND GPL-2.0-only"
+	license="custom:NVIDIA Proprietary"
 
 	pkg_install() {
 		vmove usr/src

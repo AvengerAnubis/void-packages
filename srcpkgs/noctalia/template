@@ -1,0 +1,24 @@
+# Template file for 'noctalia'
+pkgname=noctalia
+version=5.7.0
+revision=1
+build_style=meson
+configure_args="-Dtests=disabled -Dnative_optimizations=false"
+hostmakedepends="pkg-config git"
+makedepends="wayland-devel wayland-protocols libepoxy-devel MesaLib-devel libglvnd-devel
+ cairo-devel pango-devel fontconfig-devel freetype-devel harfbuzz-devel
+ libxkbcommon-devel glib-devel pipewire-devel wireplumber-devel libsecret-devel
+ libsodium-devel libcurl-devel pam-devel libwebp-devel libjxl-devel
+ libsndfile-devel basu-devel sdbus-c++-devel libmd4c-devel tomlplusplus-devel
+ libical-devel json-c++ stb polkit-devel librsvg-devel libqalculate-devel
+ libxml2-devel jemalloc-devel"
+short_desc="A sleek, customizable desktop shell crafted for Wayland"
+maintainer="Avenger Anubis (Ilya) <avenger.anubis@gmail.com>"
+license="MIT, Apache-2.0"
+homepage="https://github.com/noctalia-dev/noctalia"
+distfiles="https://github.com/noctalia-dev/noctalia-shell/archive/refs/tags/v${version}.tar.gz"
+checksum=994d8c33051bc7abac63196e308ea668210d87cf41d7f4bbc408d5d371e37457
+
+post_install() {
+	vlicense LICENSE
+}

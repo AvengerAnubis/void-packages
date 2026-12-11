@@ -1,0 +1,35 @@
+# Template file for 'brave-browser'
+pkgname=brave-browser
+version=1.101.63
+revision=1
+archs="x86_64"
+depends="gtk+3 ca-certificates libcups libXScrnSaver libXtst libpulseaudio libva
+ hicolor-icon-theme liberation-fonts-ttf xdg-utils desktop-file-utils"
+short_desc="Web browser that blocks ads and trackers"
+maintainer="Avenger Anubis (Ilya) <avenger.anubis@gmail.com>"
+license="custom:Proprietary"
+homepage="https://brave.com"
+distfiles="https://brave-browser-apt-release.s3.brave.com/pool/main/b/brave-browser/brave-browser_${version}_amd64.deb"
+checksum=8db33b1a10e22976d1f5fd5f10de43c9b9c8dc45a2de7fcd271e20e6de650396
+repository=nonfree
+restricted=yes
+nostrip=yes
+skiprdeps="/opt/brave.com/brave/libqt5_shim.so /opt/brave.com/brave/libqt6_shim.so
+ /opt/brave.com/brave/libvulkan.so.1"
+
+do_install() {
+	vcopy opt /
+	vcopy usr /
+
+	# Debian/Ubuntu specific bits
+	rm -rf "${DESTDIR}/opt/brave.com/brave/cron"
+
+	# Install the icons overwritten by the Debian post-install script
+	for size in 16 24 32 48 64 128 256; do
+		vinstall "opt/brave.com/brave/product_logo_${size}.png" 0644 \
+			"usr/share/icons/hicolor/${size}x${size}/apps" brave-browser.png
+	done
+
+	# Provide the same command name as the Debian alternatives system
+	ln -sf brave-browser-stable "${DESTDIR}/usr/bin/brave-browser"
+}

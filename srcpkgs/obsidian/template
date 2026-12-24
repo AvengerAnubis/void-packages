@@ -1,0 +1,35 @@
+# Template file for 'obsidian'
+pkgname=obsidian
+version=1.16.2
+revision=1
+archs="x86_64"
+depends="alsa-lib at-spi2-core cups dbus desktop-file-utils gtk+3 hicolor-icon-theme
+ libXScrnSaver libXtst libdrm libgbm libnotify libsecret libuuid libxkbcommon nss
+ xdg-utils"
+short_desc="Knowledge base that works on local Markdown files"
+maintainer="Avenger Anubis (Ilya) <avenger.anubis@gmail.com>"
+license="custom:Proprietary"
+homepage="https://obsidian.md"
+changelog="https://obsidian.md/changelog/"
+distfiles="https://github.com/obsidianmd/obsidian-releases/releases/download/v${version}/obsidian_${version}_amd64.deb"
+checksum=e9423adc37eda5fd60abb335a4c3b5e008c204ec90dfb59b7ab68dc557bcaeaf
+repository=nonfree
+restricted=yes
+nostrip=yes
+nopie=yes
+noshlibprovides=yes
+
+do_install() {
+	vcopy opt /
+	vcopy usr /
+
+	# Use the /usr/bin/obsidian symlink instead of the absolute /opt path
+	vsed -i 's|^Exec=.*|Exec=/usr/bin/obsidian %U|' \
+		"${DESTDIR}/usr/share/applications/md.obsidian.Obsidian.desktop"
+
+	vmkdir usr/bin
+	ln -sf /opt/Obsidian/obsidian "${DESTDIR}/usr/bin/obsidian"
+	ln -sf /opt/Obsidian/obsidian-cli "${DESTDIR}/usr/bin/obsidian-cli"
+
+	vlicense opt/Obsidian/LICENSE.electron.txt
+}
